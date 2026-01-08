@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica 2: ¡Hola Nube!</title>
+    <style>
+        body {
+            font-family: 'Verdana', sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            transition: background 0.5s ease;
+        }
+
+        /* Clase para el modo oscuro/fiesta */
+        body.fiesta {
+            background: linear-gradient(135deg, #2b1055, #7597de);
+            color: white;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .emoji {
+            font-size: 80px;
+            display: block;
+            margin: 20px 0;
+            animation: rebote 2s infinite;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #ee5253;
+        }
+
+        /* Animación del emoji */
+        @keyframes rebote {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>¡Hola, Nube! ☁️</h1>
+        <p>Esta página está alojada en un servidor remoto.</p>
+        
+        <div class="emoji">🚀</div>
+        
+        <p>Práctica realizada por: <br><strong>Mario Lucas</strong></p>
+        
+        <button onclick="cambiarModo()">¡Modo Espacial!</button>
+    </div>
+
+    <script>
+        function cambiarModo() {
+            var cuerpo = document.body;
+            var boton = document.querySelector("button");
+            
+            cuerpo.classList.toggle("fiesta");
+            
+            if (cuerpo.classList.contains("fiesta")) {
+                boton.innerText = "☀️ Volver a la Tierra";
+                document.querySelector(".emoji").innerText = "👨‍🚀"; // Cambia a astronauta
+            } else {
+                boton.innerText = "¡Modo Espacial!";
+                document.querySelector(".emoji").innerText = "🚀"; // Vuelve a cohete
+            }
+        }
+    </script>
+
+</body>
+</html>
